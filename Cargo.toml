@@ -1,0 +1,30 @@
+[package]
+name = "foam-unsch-watch"
+version = "0.1.0"
+edition = "2021"
+authors = ["Rogher Navarro"]
+description = "Monitor hidráulico TUI ligero en Rust para canales abiertos en OpenFOAM (ESI y Foundation)"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/RogherNavarro/foam-unsch-watch"
+homepage = "https://github.com/RogherNavarro/foam-unsch-watch"
+keywords = ["openfoam", "cfd", "hydraulics", "tui", "cli"]
+categories = ["command-line-utilities", "science", "simulation"]
+exclude = ["Dockerfile", ".github/"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.28"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
